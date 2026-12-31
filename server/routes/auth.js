@@ -57,4 +57,63 @@ router.post("/register", async (req, res) => {
     }
 });
 
+const jwt = require("jsonwebtoken");
+const authMiddleware = require("../middleware/authMiddleware");
+
+const cookieOptions = {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === "production",
+    sameSite: "strict",
+    path: "/api"
+};
+
+router.post("/login", async (req, res) => {
+    const { email, password } = req.body || {};
+    if (typeof email !== "string" || !email.trim() ||
+        typeof password !== "string" || !password.trim()) {
+        return res.status(400).json({ message: "Email and password are required." });
+    }
+
+    try {
+        const result = await pool.query(
+            "SELECT id, name, email, password_hash FROM users WHERE email = $1",
+            [email.trim().toLowerCase()]
+        );
+        const user = result.rows[0];
+        if (!user || Buffer.byteLength(password) > 72 ||
+            !(await bcrypt.compare(password, user.password_hash))) {
+            return res.status(401).json({ message: "Invalid email or password." });
+        }
+
+        const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET, {
+            algorithm: "HS256",
+            expiresIn: "8h"
+        });
+        res.cookie("token", token, { ...cookieOptions, maxAge: 8 * 60 * 60 * 1000 });
+        res.json({
+            message: "Login successful.",
+            user: { id: user.id, name: user.name, email: user.email }
+        });
+    } catch (error) {
+        console.error("Login failed:", error.code);
+        res.status(500).json({ message: "Could not log in. Please try again." });
+    }
+});
+
+router.get("/me", authMiddleware, async (req, res) => {
+    const result = await pool.query(
+        "SELECT id, name, email FROM users WHERE id = $1",
+        [req.userId]
+    );
+    if (!result.rows.length) {
+        return res.status(401).json({ message: "Please log in again." });
+    }
+    res.set("Cache-Control", "no-store").json(result.rows[0]);
+});
+
+router.post("/logout", (req, res) => {
+    res.clearCookie("token", cookieOptions);
+    res.json({ message: "Logout successful." });
+});
+
 module.exports = router;
