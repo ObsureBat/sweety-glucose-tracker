@@ -22,7 +22,7 @@ function dateError(date) {
 const fields = `id, to_char(reading_date, 'YYYY-MM-DD') AS date,
                 time_slot AS "timeSlot", glucose_value AS value`;
 
-router.post("/", async (req, res) => {
+function validateReading(req, res, next) {
     const { date, timeSlot, value } = req.body || {};
     const error = dateError(date);
     if (error) return res.status(400).json({ message: error });
@@ -36,6 +36,20 @@ router.post("/", async (req, res) => {
         return res.status(400).json({ message: "Enter a whole number between 40 and 600 mg/dl." });
     }
 
+    next();
+}
+
+function validateId(req, res, next) {
+    const { id } = req.params;
+    // PostgreSQL SERIAL uses a positive 32-bit integer.
+    if (!/^[1-9]\d*$/.test(id) || Number(id) > 2147483647) {
+        return res.status(400).json({ message: "Invalid reading ID." });
+    }
+    next();
+}
+
+router.post("/", validateReading, async (req, res) => {
+    const { date, timeSlot, value } = req.body;
     const result = await pool.query(
         `INSERT INTO readings (user_id, reading_date, time_slot, glucose_value)
          VALUES ($1, $2, $3, $4)
@@ -71,6 +85,42 @@ router.get("/", async (req, res) => {
         [req.userId, date, slots]
     );
     res.json(result.rows);
+});
+
+router.put("/:id", validateId, validateReading, async (req, res) => {
+    const { date, timeSlot, value } = req.body;
+    try {
+        const result = await pool.query(
+            `UPDATE readings
+             SET reading_date = $1, time_slot = $2, glucose_value = $3
+             WHERE id = $4 AND user_id = $5
+             RETURNING ${fields}`,
+            [date, timeSlot, value, req.params.id, req.userId]
+        );
+        if (!result.rowCount) {
+            return res.status(404).json({ message: "Reading not found." });
+        }
+        res.json(result.rows[0]);
+    } catch (error) {
+        // PostgreSQL rejects moving a reading into an occupied slot.
+        if (error.code === "23505") {
+            return res.status(409).json({
+                message: `You already have a reading for ${timeSlot} on this date.`
+            });
+        }
+        throw error;
+    }
+});
+
+router.delete("/:id", validateId, async (req, res) => {
+    const result = await pool.query(
+        "DELETE FROM readings WHERE id = $1 AND user_id = $2",
+        [req.params.id, req.userId]
+    );
+    if (!result.rowCount) {
+        return res.status(404).json({ message: "Reading not found." });
+    }
+    res.json({ message: "Reading deleted successfully." });
 });
 
 router.use((error, req, res, next) => {
