@@ -1,10 +1,10 @@
 const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:5000/api";
 
-export async function api(path, body) {
+export async function api(path, body, method = body ? "POST" : "GET") {
     let response;
     try {
         response = await fetch(baseUrl + path, {
-            method: body ? "POST" : "GET",
+            method,
             credentials: "include",
             headers: body ? { "Content-Type": "application/json" } : {},
             body: JSON.stringify(body)

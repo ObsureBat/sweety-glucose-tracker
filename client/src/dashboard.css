@@ -1,0 +1,122 @@
+.journal { background: #f5f9f9; min-height: 100svh; color: #132f3a; }
+.journal nav {
+    gap: 56px;
+    height: 80px;
+    padding: 0 max(5%, (100% - 1160px) / 2);
+}
+.journal nav a { line-height: 76px; border-bottom: 3px solid; font-size: 15px; }
+.journal details { margin-left: auto; position: relative; }
+.journal summary { cursor: pointer; display: flex; align-items: center; gap: 10px; font-weight: 600; }
+.journal summary span { max-width: 18vw; overflow: hidden; text-overflow: ellipsis; }
+.journal summary b {
+    background: #ccf1e9; color: #07675e; width: 39px; line-height: 39px;
+    border-radius: 50%; text-align: center; font-size: 14px;
+}
+.profile {
+    position: absolute; z-index: 2; right: 0; top: 50px; width: 255px; overflow-wrap: anywhere;
+    background: white; border-radius: 16px; padding: 20px; box-shadow: 0 6px 30px #17494622;
+}
+.profile p { font-size: 14px; }
+.profile button { margin-top: 16px; padding: 0; color: var(--teal); }
+.journal main { width: min(90%,1160px); margin: auto; padding: 44px 0; }
+.journal header { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 13px; margin-bottom: 30px; }
+.journal h1 { font-size: clamp(26px,3vw,36px); overflow-wrap: anywhere; }
+.add { grid-column: 2; grid-row: 1 / 3; margin: 0; height: 48px; }
+.datebar, .picker, .stats div, .slot, .toast { display: flex; align-items: center; }
+.datebar { gap: 4px; margin-left: -6px; }
+.datebar button { height: 34px; width: 34px; border-radius: 9px; }
+.datebar button svg { width: 18px; }
+.datebar button:disabled { opacity: .3; cursor: default; }
+.datebar .today { color: var(--teal); width: auto; font-weight: 650; font-size: 14px; }
+.picker { position: relative; margin: 0; gap: 9px; color: #38525e; font-weight: 540; font-size: 15px; }
+.picker svg { color: var(--teal); }
+.picker input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.picker input::-webkit-calendar-picker-indicator { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.picker:focus-within { outline: 2px solid var(--teal); }
+.stats, .panels { display: grid; gap: 20px; }
+.stats { grid-template-columns: repeat(4,1fr); }
+.stats article { background: #d9f5ec; color: #08766d; padding: 21px 24px; border-radius: 18px; }
+.stats article:nth-child(2) { background: #fff0d8; color: #a05a09; }
+.stats article:nth-child(3) { background: #e1efff; color: #2b65aa; }
+.stats article:last-child { background: #eee9fc; color: #7051aa; }
+.stats div { gap: 9px; font-size: 15px; font-weight: 630; margin-bottom: 15px; }
+.stats strong { color: #112d36; font-size: 34px; letter-spacing: -1.5px; }
+.journal small { font-weight: 520; font-size: 14px; color: #516574; }
+.stats small { margin-left: 7px; }
+.stats progress { width: 46%; height: 8px; margin: 0 0 5px 9%; border: none; border-radius: 8px; overflow: hidden; background: #d8ceed; accent-color: #08766d; }
+progress::-webkit-progress-bar { background: #d8ceed; }
+progress::-webkit-progress-value { background: #08766d; border-radius: 8px; }
+.panels { margin-top: 24px; grid-template-columns: 1.08fr 1fr; }
+.panels section { min-width: 0; background: white; border: 1px solid #e1eaea; border-radius: 19px; padding: 26px 28px 14px; box-shadow: 0 4px 12px #17494605; }
+.journal h2 { font-size: 21px; letter-spacing: -.035em; color: inherit; margin-bottom: 14px; }
+.panels h2 small { float: right; padding-top: 4px; font-size: 13px; letter-spacing: 0; }
+.slot { min-height: 74px; font-size: 15px; font-weight: 550; }
+.slot + .slot { border-top: 1px solid #e8eeee; }
+.slot > svg { background: #fff3dd; color: #af6507; width: 40px; height: 40px; padding: 10px; border-radius: 13px; flex-shrink: 0; }
+.slot:nth-child(3) > svg { background: #faeee8; color: #975636; }
+.slot:nth-child(4) > svg { background: #e1f6ee; color: #08766d; }
+.slot:nth-child(5) > svg { background: #eee9fc; color: #7051aa; }
+.slot span { margin: 0 auto 0 13px; }
+.slot strong { font-size: 18px; margin: 0 16px 0 4px; white-space: nowrap; }
+.slot small { font-size: 12px; }
+.slot button { width: 38px; height: 42px; border-radius: 10px; color: #526574; }
+.slot button:hover, .datebar button:enabled:hover { background: #edf8f7; color: var(--teal); }
+.slot button[aria-label^="Delete"]:hover { background: #fff1f1; color: #aa2323; }
+.slot .slotAdd { color: var(--teal); font-weight: 650; width: auto; gap: 4px; }
+.trend { width: 100%; display: block; max-height: 292px; margin: 22px auto 0; fill: #526574; font-size: 14px; }
+.point { font-weight: 650; fill: #05645b; font-size: 16px; }
+.empty { display: grid; justify-items: center; gap: 8px; padding: 18px 0; }
+.empty img { width: 185px; max-width: 100%; border-radius: 24px; margin-bottom: 10px; }
+.empty p { font-size: 14px; }
+.toast { position: fixed; bottom: 28px; left: 50%; transform: translateX(-50%); background: #084c48; color: white; padding: 14px 20px; gap: 10px; border-radius: 12px; white-space: nowrap; }
+.journal dialog { border: none; color: inherit; padding: 30px; border-radius: 20px; width: min(440px,92%); }
+dialog::backdrop { background: #082e3b66; }
+.journal dialog h2 { font-size: 25px; margin-bottom: 24px; }
+.close { position: absolute; right: 18px; top: 19px; height: 44px; width: 44px; }
+dialog label { margin-top: 18px; }
+dialog input, dialog select { width: 100%; min-width: 0; font: inherit; padding: 12px; background: white; color: inherit; border: 1px solid #c8d5da; border-radius: 10px; height: 50px; }
+dialog footer { display: flex; gap: 16px; margin-top: 28px; }
+dialog footer button:first-child { flex: 1; font-weight: 600; }
+dialog footer .primary { margin: 0; flex: 2; padding: 0 8px; }
+dialog .danger { background: #ba3333; }
+@media (prefers-reduced-motion: no-preference) {
+    dialog[open], .toast { animation: appear .18s ease-out; }
+    @keyframes appear { from { opacity: 0; translate: 0 6px; } }
+}
+@media (max-width: 1080px) {
+    .stats, .panels { gap: 14px; }
+    .panels section, .stats article { padding-inline: 16px; }
+    .panels { grid-template-columns: 1.2fr 1fr; }
+    .slot strong { margin-right: 4px; }
+}
+@media (max-width: 930px) {
+    .panels { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 620px) {
+    .journal nav { height: 64px; }
+    .journal summary span { display: none; }
+    .journal main { padding: 26px 0; }
+    .journal header { display: flex; flex-direction: column; align-items: flex-start; margin-bottom: 18px; gap: 9px; }
+    .picker { font-size: 14px; gap: 6px; }
+    .datebar { gap: 0; }
+    .add { width: 100%; margin-top: 6px; }
+    .stats { gap: 10px; }
+    .stats article { padding: 14px; border-radius: 14px; }
+    .stats div { margin-bottom: 9px; font-size: 14px; }
+    .stats strong { font-size: 26px; }
+    .stats small { font-size: 12px; }
+    .stats progress { width: 42%; }
+    .panels { margin-top: 16px; }
+    .panels section { padding: 20px 13px 8px; }
+    .panels h2 { font-size: 19px; margin-bottom: 8px; }
+    .slot { font-size: 14px; min-height: 66px; }
+    .slot > svg { width: 32px; height: 32px; padding: 7px; }
+    .slot span { margin-left: 7px; }
+    .slot button { width: 34px; padding: 4px; }
+    .slot strong { font-size: 16px; }
+    .slot small { display: block; font-size: 11px; }
+    .trend { font-size: 17px; }
+    .journal dialog { padding: 24px 18px; }
+    .stats small { margin-left: 4px; }
+}
