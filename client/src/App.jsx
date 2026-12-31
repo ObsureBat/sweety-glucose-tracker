@@ -2,8 +2,10 @@ import React, { useEffect, useState } from "react";
 import { Navigate, Routes, Route } from "react-router-dom";
 import { api } from "./services/api";
 import AuthPage from "./pages/AuthPage";
+
 import Dashboard from "./pages/Dashboard";
 
+const Reports = React.lazy(() => import("./pages/Reports"));
 export default function App() {
     const [user, setUser] = useState(null);
     const [loading, setLoading] = useState(true);
@@ -38,6 +40,7 @@ export default function App() {
             <Route path="/login" element={user ? home : <AuthPage key="login" onLogin={setUser} />} />
             <Route path="/register" element={user ? home : <AuthPage key="register" register />} />
             <Route path="/dashboard" element={user ? <Dashboard user={user} onLogout={() => setUser(null)} /> : home} />
+            <Route path="/reports" element={user ? <React.Suspense fallback={<p>Loading reports…</p>}><Reports user={user} onLogout={() => setUser(null)} /></React.Suspense> : home} />
             <Route path="*" element={home} />
         </Routes>
     );

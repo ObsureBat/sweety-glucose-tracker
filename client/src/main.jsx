@@ -4,6 +4,7 @@ import { BrowserRouter } from "react-router-dom";
 import "@fontsource-variable/inter";
 import App from "./App";
 import "./styles.css";
+import "./reports.css";
 
 createRoot(document.getElementById("root")).render(
     <BrowserRouter><App /></BrowserRouter>

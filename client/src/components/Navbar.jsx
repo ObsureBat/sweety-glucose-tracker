@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { ChevronDown, LogOut } from "lucide-react";
+import { NavLink } from "react-router-dom";
 import Brand from "./Brand";
 import { api } from "../services/api";
 
@@ -16,7 +17,8 @@ export default function Navbar({ user, onLogout }) {
     return (
         <nav>
             <Brand />
-            <a href="/dashboard" aria-current="page">Dashboard</a>
+            <NavLink to="/dashboard">Dashboard</NavLink>
+            <NavLink to="/reports">Reports</NavLink>
             <details onBlur={e => {
                 if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;
             }} onKeyDown={e => {
