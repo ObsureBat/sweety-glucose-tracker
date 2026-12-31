@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 440" fill="none">
+<defs>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#9ee3cd"/><stop offset="1" stop-color="#6bcab3"/></linearGradient>
+ <linearGradient id="dark" x2=".5" y2="1"><stop stop-color="#119b89"/><stop offset="1" stop-color="#036962"/></linearGradient>
+ <linearGradient id="case" x2=".7" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#e6faf4"/></linearGradient>
+ <path id="leaf" d="M0 0Q-32-40 0-94Q33-44 0 0" fill="currentColor"/>
+ <path id="star" d="M0-14Q1-1 12 0Q1 1 0 14Q-1 1-12 0Q-1-1 0-14" fill="currentColor"/>
+</defs>
+<circle cx="418" cy="183" r="148" fill="#fff2c5"/>
+<path fill="#fff" opacity=".8" d="M468 106q5-18 26-16c12-44 70-42 79 2q25-3 29 14ZM56 156q4-15 24-15c8-36 53-38 65-4q25-2 30 19Z"/>
+<path fill="#b0ebd9" d="M0 290Q180 162 340 265T680 141V440H0"/>
+<path fill="url(#hill)" d="M0 199Q132 208 282 320Q421 369 680 221V440H0"/>
+<path fill="#3eb6a0" d="M0 334Q178 254 375 354Q555 300 680 328V440H0"/>
+<path d="M0 405Q330 300 680 389V440H0" fill="#219b89"/>
+<g color="#158b79">
+ <use href="#leaf" transform="translate(158 354) rotate(-50) scale(1.3)"/>
+ <use href="#leaf" transform="translate(165 352) rotate(-13) scale(1.6)"/>
+ <use href="#leaf" transform="translate(534 355) rotate(42) scale(1.65)"/>
+ <use href="#leaf" transform="translate(524 350) rotate(11) scale(1.95)"/>
+</g>
+<g color="#076d65">
+ <use href="#leaf" transform="translate(545 361) rotate(72) scale(1.1)"/>
+ <use href="#leaf" transform="translate(528 357) rotate(-21) scale(1.25)"/>
+ <use href="#leaf" transform="translate(142 367) rotate(-73) scale(1.05)"/>
+</g>
+<ellipse cx="344" cy="370" rx="226" ry="21" fill="#05685f" opacity=".36"/>
+<!-- Spiral-bound journal -->
+<g transform="translate(143 148) rotate(-10 124 100)">
+ <rect x="5" y="9" width="253" height="202" rx="20" fill="#05786d"/>
+ <rect width="253" height="201" rx="18" fill="url(#case)"/>
+ <path d="M0 43V16Q0 0 17 0H236Q253 0 253 16V43Z" fill="#0a9386"/>
+ <path d="M36-7V14M80-7V14M124-7V14M168-7V14M212-7V14" stroke="#075e58" stroke-width="10" stroke-linecap="round"/>
+ <path d="M26 81H222M26 119H222M26 157H222" stroke="#c4e9df" stroke-width="2" stroke-dasharray="6 6"/>
+ <path d="M26 143L72 98L116 118L156 76L201 96" stroke="#119d89" stroke-width="6" stroke-linejoin="round"/>
+ <g fill="white" stroke="#119d89" stroke-width="5"><circle cx="26" cy="143" r="7"/><circle cx="72" cy="98" r="7"/><circle cx="116" cy="118" r="7"/><circle cx="156" cy="76" r="7"/></g>
+</g>
+<!-- Glucose meter -->
+<g transform="translate(326 86) rotate(9 91 140)">
+ <rect x="7" y="7" width="183" height="276" rx="53" fill="#065f59"/>
+ <rect width="183" height="276" rx="53" fill="url(#dark)"/>
+ <rect x="12" y="11" width="159" height="249" rx="44" fill="url(#case)"/>
+ <rect x="27" y="47" width="129" height="123" rx="20" fill="#bfebdf" stroke="#92d8c8" stroke-width="3"/>
+ <path d="M49 59Q32 80 49 81Q65 80 49 59" fill="#f27869"/>
+ <g fill="#064e4b" text-anchor="middle" font-family="Arial,sans-serif"><text x="91" y="128" font-size="60" font-weight="bold">112</text><text x="91" y="151" font-size="16">mg/dL</text></g>
+ <circle cx="91" cy="215" r="26" fill="#b6e8de"/><circle cx="91" cy="212" r="23" fill="#088277"/>
+ <path d="m80 212 8 8 15-16" stroke="white" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M45 210l7-6v12zM137 210l-7-6v12z" fill="#6ab9a9"/>
+</g>
+<g color="#139e8d"><use href="#star" x="211" y="75"/><use href="#star" x="303" y="45"/><use href="#star" x="554" y="146"/></g>
+<g color="white"><use href="#star" x="77" y="235"/><use href="#star" x="600" y="205"/><use href="#star" x="251" y="394"/></g>
+</svg>
