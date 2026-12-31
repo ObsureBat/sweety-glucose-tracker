@@ -1,0 +1,71 @@
+.historyHead,.listHead,.presets,.paging,.paging div,.period { display:flex; align-items:center; gap:10px; }
+.historyHead,.listHead,.paging { justify-content:space-between; }
+.historyHead p { margin-top:7px; }
+.historyHead .primary { margin:0; height:47px; }
+.history section,.skeleton { background:white; margin-top:24px; border:1px solid #dfeaea; border-radius:18px; overflow:hidden; }
+.filters,.listHead,.paging { padding:20px 26px; }
+.presets { flex-wrap:wrap; gap:6px; }
+.presets button,.paging button { border-radius:9px; padding:10px 14px; font-size:14px; font-weight:560; }
+.presets button:hover,.paging button:hover,.ledger button:hover { background:#e6f5f2; }
+.presets button[aria-pressed=true],.paging button[aria-current] { background:#08766d; color:white; }
+.presets .clear,.listHead button { color:var(--teal); font-weight:620; font-size:14px; margin-left:auto; }
+.presets .toggle { display:none; }
+.controls { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:18px; }
+.history section label { margin:0; color:#3f5662; font-size:13px; }
+.history section input,.history section select { display:block; width:100%; min-width:0; padding:0 10px; height:42px; font:inherit; font-size:14px; font-weight:450; color:#183442; border-radius:9px; border:1px solid #cedddd; background:white; margin-top:7px; }
+.history .listHead h2 { margin:0; }
+.listHead span { font-size:13px; color:#08766d; border-radius:20px; background:#e0f6ef; padding:4px 9px; vertical-align:middle; }
+.ledger { border-collapse:collapse; width:100%; text-align:left; font-size:14px; }
+.ledger th,.ledger td { padding:8px 26px; border-bottom:1px solid #e9efef; }
+.ledger th { background:#f2f8f7; color:#506771; font-size:13px; padding-block:13px; }
+.ledger td:last-child,.ledger th:last-child { text-align:right; }
+.ledger strong { font-size:17px; }
+.ledger small { font-size:12px; }
+.ledger button,.paging button { color:#526574; height:36px; width:36px; padding:0; border-radius:8px; }
+.ledger button:last-child:hover { background:#fff1f1; color:#aa2323; }
+.period svg { box-sizing:content-box; background:#fff1d7; color:#995507; padding:7px; border-radius:10px; }
+.period1 svg { background:#faeee8; color:#975636; }
+.period2 svg { background:#dcf5ee; color:#096b60; }
+.period3 svg { background:#eee9fc; color:#7051aa; }
+.paging { flex-wrap:wrap; font-size:14px; color:#526574; }
+.paging div { gap:2px; }
+.paging button:disabled { opacity:.4; cursor:default; }
+.history .paging select { display:inline-block; width:auto; height:36px; margin:0 0 0 5px; }
+.noRows { text-align:center; padding:48px 16px; }
+.skeleton { height:340px; background:repeating-linear-gradient(white 0 22px,#e4eeee 22px 38px,white 38px 60px); border:24px solid white; }
+@media(max-width:850px) {
+    .controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .ledger td,.ledger th { padding-inline:12px; }
+}
+@media(max-width:760px) {
+    .journal.journal nav { gap:10px; flex-wrap:nowrap; padding-inline:4%; }
+    .journal.journal nav a { font-size:13px; }
+    .journal.journal summary { gap:2px; }
+    .historyHead { align-items:stretch; flex-direction:column; gap:16px; }
+    .historyHead p { font-size:14px; }
+    .filters,.listHead,.paging { padding:14px; }
+    .history section { margin-top:16px; }
+    .presets button { font-size:13px; padding:8px; }
+    .presets .toggle { display:flex; color:var(--teal); }
+    .controls:not(.expanded),.ledger thead,.ledger .repeat { display:none; }
+    .ledger,.ledger tbody { display:block; }
+    .ledger tr { display:grid; grid-template-columns:1fr auto; border-bottom:1px solid #e9efef; padding-bottom:10px; }
+    .ledger td { border:0; padding:0 14px; }
+    .ledger td:first-child { grid-column:1/-1; background:#edf6f4; color:#37575b; padding-block:10px; font-weight:620; }
+    .ledger td:nth-child(2) { margin-top:12px; }
+    .ledger td:nth-child(3) { grid-column:1; margin-left:41px; }
+    .ledger td:last-child { grid-column:2; grid-row:span 2; align-self:center; padding-left:0; }
+    .ledger td:nth-child(3) { grid-row:3; }
+    .ledger .repeat ~ td:last-child { grid-row:1/4; }
+    .ledger td:first-child:not(.repeat) ~ td:last-child { grid-row:2/4; }
+    .paging div { width:100%; justify-content:center; }
+    .history .listHead h2 { font-size:17px; }
+    .listHead button { font-size:13px; padding:0; gap:4px; }
+}
+@media(max-width:370px) {
+    .journal.journal nav { gap:7px; }
+    .journal.journal summary svg { display:none; }
+    .journal.journal nav a { font-size:12px; }
+    .controls { grid-template-columns:1fr; }
+    .ledger td { padding-inline:8px; }
+}

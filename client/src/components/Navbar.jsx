@@ -18,6 +18,7 @@ export default function Navbar({ user, onLogout }) {
         <nav>
             <Brand />
             <NavLink to="/dashboard">Dashboard</NavLink>
+            <NavLink to="/history">History</NavLink>
             <NavLink to="/reports">Reports</NavLink>
             <details onBlur={e => {
                 if (!e.currentTarget.contains(e.relatedTarget)) e.currentTarget.open = false;

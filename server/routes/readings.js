@@ -62,18 +62,62 @@ router.post("/", validateReading, async (req, res) => {
 });
 
 router.get("/", async (req, res) => {
-    const { date } = req.query;
-    if (date !== undefined) {
-        const error = dateError(date);
+    const { date, from, to, timeSlot, sort, page, limit } = req.query;
+    for (const day of [date, from, to]) {
+        if (day === undefined) continue;
+        const error = dateError(day);
         if (error) return res.status(400).json({ message: error });
     }
+    if (from && to && from > to) {
+        return res.status(400).json({ message: "Start date must be on or before the end date." });
+    }
+    if (timeSlot !== undefined && !slots.includes(timeSlot)) {
+        return res.status(400).json({ message: "Invalid time slot." });
+    }
+
+    const paged = page !== undefined || limit !== undefined;
+    const currentPage = Number(page ?? 1);
+    const size = Number(limit ?? 20);
+    for (const number of [page, limit]) {
+        if (number !== undefined && (typeof number !== "string" || !/^[1-9][0-9]{0,8}$/.test(number))) {
+            return res.status(400).json({ message: "Use positive integers for page and limit." });
+        }
+    }
+    if (size > 100) return res.status(400).json({ message: "Limit cannot exceed 100." });
+
+    const slotOrder = "array_position($6::text[], time_slot::text)";
+    const newest = `reading_date DESC, ${slotOrder} DESC`;
+    const orders = {
+        newest,
+        oldest: `reading_date ASC, ${slotOrder} ASC`,
+        highest: `glucose_value DESC, ${newest}`,
+        lowest: `glucose_value ASC, ${newest}`
+    };
+    if (sort !== undefined && (typeof sort !== "string" || !Object.hasOwn(orders, sort))) {
+        return res.status(400).json({ message: "Invalid sort order." });
+    }
+    // Keep the dashboard in morning-to-dinner order.
+    const order = sort ? orders[sort] : paged ? newest : `reading_date DESC, ${slotOrder}`;
+    const where = `FROM readings WHERE user_id = $1
+        AND ($2::date IS NULL OR reading_date = $2)
+        AND ($3::date IS NULL OR reading_date >= $3)
+        AND ($4::date IS NULL OR reading_date <= $4)
+        AND ($5::text IS NULL OR time_slot = $5)`;
+    const args = [req.userId, date, from, to, timeSlot];
     const result = await pool.query(
-        `SELECT ${fields} FROM readings
-         WHERE user_id = $1 AND ($2::date IS NULL OR reading_date = $2)
-         ORDER BY reading_date DESC, array_position($3::text[], time_slot::text)`,
-        [req.userId, date, slots]
+        `SELECT ${fields} ${where} ORDER BY ${order}, id
+         LIMIT $7 OFFSET $8`,
+        [...args, slots, paged ? size : null, (currentPage - 1) * size]
     );
-    res.json(result.rows);
+    res.set("Cache-Control", "no-store");
+    if (!paged) return res.json(result.rows);
+
+    const count = await pool.query(`SELECT COUNT(*)::int AS total ${where}`, args);
+    const totalReadings = count.rows[0].total;
+    res.json({
+        readings: result.rows,
+        pagination: { currentPage, limit: size, totalReadings, totalPages: Math.ceil(totalReadings / size) }
+    });
 });
 
 router.put("/:id", validateId, validateReading, async (req, res) => {
