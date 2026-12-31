@@ -1,23 +1,12 @@
 const express = require("express");
 const pool = require("../db");
 const authMiddleware = require("../middleware/authMiddleware");
+const dateError = require("../utils/dateValidation");
 
 const router = express.Router();
 router.use(authMiddleware);
 
 const slots = ["Morning (fasting)", "After breakfast", "After lunch", "After dinner"];
-
-function dateError(date) {
-    if (typeof date !== "string" || !/^[1-9]\d{3}-\d{2}-\d{2}$/.test(date)) {
-        return "Please enter a date in YYYY-MM-DD format.";
-    }
-    const parsed = new Date(date);
-    if (isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date) {
-        return "Please enter a valid calendar date.";
-    }
-    const today = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Kolkata" }).format(new Date());
-    if (date > today) return "Date cannot be in the future.";
-}
 
 const fields = `id, to_char(reading_date, 'YYYY-MM-DD') AS date,
                 time_slot AS "timeSlot", glucose_value AS value`;
